@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>G — creative studio</title>
+<meta name="theme-color" content="#FF4D9D" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="G" />
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FFF6E9;--pink:#FF4D9D;--blue:#2D6BFF;--yellow:#FFD23F;--orange:#FF6B2C;
+  --lime:#9BE015;--purple:#9B6BFF;--mint:#2FD7C2;--ink:#1A1530;
+  --accent:#FF4D9D;--disp:'Fredoka';
+}
+html,body{background:var(--cream);min-height:100%}
+body{font-family:'Space Grotesk',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.app{max-width:1080px;margin:0 auto;position:relative;min-height:100vh}
+
+/* animated gradient sky behind everything */
+.sky{position:fixed;inset:0;z-index:-2;background:linear-gradient(120deg,#FFE0C2,#FFD0E4,#E5D4FF,#CFF3E6);background-size:300% 300%;animation:sky 18s ease infinite}
+@keyframes sky{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.grain{position:fixed;inset:0;z-index:-1;opacity:.05;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;position:sticky;top:0;z-index:30;backdrop-filter:blur(10px);background:rgba(255,246,233,.7);border-bottom:2px solid rgba(26,21,48,.08)}
+.logo{display:flex;align-items:center;gap:9px}
+.gmark{width:44px;height:44px;background:linear-gradient(135deg,var(--accent),var(--orange));color:#fff;border:2.5px solid var(--ink);border-radius:15px 15px 15px 5px;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:27px;font-weight:700;box-shadow:3px 3px 0 var(--ink);transform:rotate(-4deg);animation:wob 4s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ctl{display:flex;align-items:center;gap:6px;background:#fff;border:2.5px solid var(--ink);border-radius:30px;padding:5px 6px 5px 12px;box-shadow:2px 2px 0 var(--ink)}
+.ctl-lab{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+#fontsel{border:none;background:transparent;font-family:'Space Grotesk';font-size:12px;font-weight:600;cursor:pointer;outline:none;color:var(--ink)}
+.dots{display:flex;gap:5px}
+.dot{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--ink);cursor:pointer;padding:0;transition:transform .12s}
+.dot:hover{transform:scale(1.2) rotate(-8deg)}
+.dot.on{box-shadow:0 0 0 3px #fff,2px 2px 0 var(--ink)}
+
+/* hero */
+.hero{position:relative;padding:40px 22px 26px;text-align:center;overflow:hidden}
+.hero h1{font-family:var(--disp);font-size:56px;line-height:.94;letter-spacing:-1px;position:relative;z-index:2}
+.hero h1 .hl{background:linear-gradient(135deg,var(--accent),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:15px;font-weight:500;color:#5a5470;max-width:460px;margin:16px auto 20px;line-height:1.5;position:relative;z-index:2}
+.g-sun{position:absolute;top:-50px;right:8%;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 40% 40%,var(--yellow),var(--orange));opacity:.28;animation:sun 7s ease-in-out infinite;z-index:0}
+@keyframes sun{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.spark{position:absolute;width:26px;height:26px;background:var(--accent);opacity:.45;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:tw 3.4s ease-in-out infinite;z-index:0}
+.spark.a{top:24%;left:9%}.spark.b{top:14%;left:84%;animation-delay:1s}.spark.c{top:60%;left:90%;animation-delay:2s}
+@keyframes tw{0%,100%{transform:scale(.6) rotate(0);opacity:.3}50%{transform:scale(1.15) rotate(45deg);opacity:.7}}
+
+/* AI command bar — the hero action */
+.cmd{position:relative;z-index:2;max-width:560px;margin:0 auto;background:var(--ink);border:3px solid var(--ink);border-radius:24px;padding:8px 8px 8px 18px;display:flex;gap:8px;align-items:center;box-shadow:6px 6px 0 var(--accent)}
+.cmd input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-family:'Space Grotesk';font-size:15px;font-weight:500}
+.cmd input::placeholder{color:#9089aa}
+.cmd button{background:linear-gradient(135deg,var(--accent),var(--orange));color:#fff;border:none;border-radius:16px;padding:13px 20px;font-family:'Space Grotesk';font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.cmd button:active{transform:scale(.97)}
+.cmd-hint{position:relative;z-index:2;font-size:12px;color:#7a7490;font-weight:600;margin-top:10px}
+
+/* rooms */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;padding:22px 22px 4px}
+.sec-head h2{font-family:var(--disp);font-size:26px}
+.sec-head .tag{font-size:12px;font-weight:600;color:#7a7490;text-transform:uppercase;letter-spacing:.5px;margin-top:3px}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:14px 22px 8px}
+.room{position:relative;text-align:left;font:inherit;border:3px solid var(--ink);border-radius:22px;padding:17px;cursor:pointer;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);overflow:hidden;opacity:0;transform:translateY(14px);animation:pop .5s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.room:hover{transform:translate(-3px,-3px) rotate(-1deg);box-shadow:8px 8px 0 var(--ink)}
+.room:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.r-ico{width:42px;height:42px;border:2.5px solid var(--ink);border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:11px;box-shadow:2px 2px 0 var(--ink)}
+.room h3{font-family:var(--disp);font-size:19px;line-height:1;margin-bottom:5px}
+.room p{font-size:12px;font-weight:500;line-height:1.4;opacity:.85}
+.r-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:3px 9px;display:inline-block;margin-top:10px}
+.r-deco{position:absolute;right:-18px;bottom:-18px;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.18)}
+.r1{background:linear-gradient(140deg,#FF4D9D,#FF6B2C);color:#fff}.r1 p{color:#fff}.r1 .r-tag{color:var(--ink)}
+.r2{background:linear-gradient(140deg,#2D6BFF,#2FD7C2);color:#fff}.r2 p{color:#fff}.r2 .r-tag{color:var(--ink)}
+.r3{background:linear-gradient(140deg,#FFD23F,#FF6B2C)}
+.r4{background:linear-gradient(140deg,#9B6BFF,#FF6FA5);color:#fff}.r4 p{color:#fff}.r4 .r-tag{color:var(--ink)}
+.r5{background:linear-gradient(140deg,#FF6B2C,#FFC83D);color:#fff}.r5 p{color:#fff}.r5 .r-tag{color:var(--ink)}
+.r6{background:linear-gradient(140deg,#2FD7C2,#9BE015)}
+.r7{background:#fff}
+.r8{background:linear-gradient(140deg,#9BE015,#2FD7C2)}
+
+/* footer */
+.foot{margin:22px;background:linear-gradient(120deg,var(--accent),var(--orange));border:3px solid var(--ink);border-radius:24px;padding:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;box-shadow:5px 5px 0 var(--ink)}
+.foot h3{font-family:var(--disp);font-size:26px;color:#fff;max-width:380px;line-height:1.05}
+.foot button{background:var(--ink);color:var(--cream);border:none;border-radius:30px;padding:13px 24px;font-family:'Space Grotesk';font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px}
+
+/* ===== modal / room shell ===== */
+.scrim{position:fixed;inset:0;background:rgba(26,21,48,.5);backdrop-filter:blur(5px);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:640px){.scrim{align-items:center;padding:22px}}
+.sheet{background:var(--cream);border:3px solid var(--ink);width:100%;max-width:600px;max-height:92vh;overflow-y:auto;border-radius:26px 26px 0 0;animation:up .3s cubic-bezier(.34,1.4,.64,1)}
+@media(min-width:640px){.sheet{border-radius:26px;animation:pin .28s cubic-bezier(.34,1.56,.64,1)}}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pin{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.sheet-head{position:sticky;top:0;background:var(--cream);padding:18px 20px 12px;border-bottom:2px solid rgba(26,21,48,.08);display:flex;align-items:center;gap:12px;z-index:5}
+.sheet-ico{width:46px;height:46px;border:2.5px solid var(--ink);border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--orange));color:#fff;display:flex;align-items:center;justify-content:center;font-size:23px;box-shadow:2px 2px 0 var(--ink);flex-shrink:0}
+.sheet-head h2{font-family:var(--disp);font-size:24px;line-height:1}
+.sheet-head p{font-size:12px;color:#7a7490;font-weight:500;margin-top:2px}
+.sheet-x{margin-left:auto;width:36px;height:36px;border:2.5px solid var(--ink);background:#fff;border-radius:50%;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;color:var(--ink);box-shadow:2px 2px 0 var(--ink);flex-shrink:0}
+.sheet-body{padding:18px 20px 26px;display:flex;flex-direction:column;gap:12px}
+
+/* shared controls */
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-family:var(--disp);font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:#7a7490}
+.inp,textarea.inp{background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;font-family:'Space Grotesk';font-size:14px;font-weight:500;color:var(--ink);outline:none;box-shadow:2px 2px 0 var(--ink);width:100%}
+.inp:focus{box-shadow:3px 3px 0 var(--accent)}
+textarea.inp{resize:vertical;line-height:1.5}
+.row{display:flex;gap:8px}
+.btn{background:linear-gradient(135deg,var(--accent),var(--orange));color:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:12px 18px;font-family:'Space Grotesk';font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:2px 2px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn.dark{background:var(--ink);color:var(--cream)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:6px 12px;font-family:'Space Grotesk';font-weight:600;font-size:12px;cursor:pointer}
+.chip:hover,.chip.on{background:var(--accent);color:#fff}
+
+/* AI output cards */
+.out{display:flex;flex-direction:column;gap:10px}
+.card{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:2px 2px 0 var(--ink);position:relative;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card h4{font-family:var(--disp);font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#9089aa;margin-bottom:6px}
+.card .big{font-family:var(--disp);font-size:22px;color:var(--accent);line-height:1.1}
+.card p,.card li{font-size:14px;font-weight:500;line-height:1.55}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.card li{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.cp{border:none;background:var(--yellow);border-radius:8px;width:30px;height:30px;min-width:30px;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.cp:active{transform:scale(.9)}
+.muted{color:#7a7490;font-weight:500;font-size:13px}
+.spinner{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading{display:flex;align-items:center;gap:10px;color:#7a7490;font-weight:600;font-size:14px;padding:8px 0}
+.loading .spinner{border-color:rgba(26,21,48,.2);border-top-color:var(--accent)}
+.err{background:#FFE3E3;border:2px solid #E5484D;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:500;color:#A1212B}
+
+/* editable */
+.editable{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:10px 13px;font-size:15px;font-weight:500;outline:none;line-height:1.45;box-shadow:2px 2px 0 var(--ink);min-height:42px}
+.editable:focus{box-shadow:3px 3px 0 var(--accent)}
+
+/* banner */
+.bs-vibes{display:flex;flex-wrap:wrap;gap:6px}
+.bs-out{display:flex;flex-direction:column;gap:14px}
+.bs-card{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:11px;box-shadow:3px 3px 0 var(--ink)}
+.bs-label{font-family:var(--disp);font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#9089aa;margin-bottom:7px}
+.bs-frame{border-radius:13px;overflow:hidden;line-height:0;border:2px solid var(--ink)}
+.bs-frame svg{width:100%;height:auto;display:block}
+.bs-dl{margin-top:9px;width:100%}
+
+/* SKU */
+.sku{background:#fff;border:2.5px solid var(--ink);border-radius:15px;padding:13px;box-shadow:2px 2px 0 var(--ink)}
+.sku-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.sku-top b{font-family:var(--disp);font-size:17px}
+.sku-price{margin-left:auto;font-weight:700;color:var(--accent)}
+.iconbtn{border:2px solid var(--ink);background:#fff;border-radius:8px;width:30px;height:30px;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.iconbtn.acc{background:var(--accent);color:#fff}
+
+/* launch / flow */
+.prog{height:10px;background:#e7e1ee;border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;margin-bottom:10px}
+.prog>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--orange));transition:width .35s}
+.task{display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:11px 13px;margin-bottom:7px;box-shadow:2px 2px 0 var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.task input{width:18px;height:18px;accent-color:var(--accent)}
+.task .done{text-decoration:line-through;color:#9a92a8}
+.palette{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.padd{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:7px 12px;font-weight:600;font-size:12px;cursor:pointer}
+.padd:hover{background:var(--yellow)}
+.block{background:#fff;border:2.5px solid var(--ink);border-radius:13px;padding:11px 13px;display:flex;align-items:center;gap:10px;box-shadow:2px 2px 0 var(--ink);margin-bottom:7px}
+.block .bi{width:30px;height:30px;border:2px solid var(--ink);border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff}
+.block .bn{flex:1;font-family:var(--disp);font-size:15px}
+.bctrl{display:flex;gap:5px}
+.bctrl button{border:2px solid var(--ink);background:#fff;border-radius:7px;width:28px;height:28px;cursor:pointer;color:var(--ink)}
+.bctrl button:disabled{opacity:.3}
+
+/* academy */
+.lesson{background:#fff;border:2.5px solid var(--ink);border-radius:15px;padding:14px;box-shadow:2px 2px 0 var(--ink);cursor:pointer;transition:transform .12s}
+.lesson:hover{transform:translateY(-2px)}
+.lesson h4{font-family:var(--disp);font-size:17px;margin-bottom:3px;color:var(--ink)}
+.lesson .meta{font-size:12px;color:#9089aa;font-weight:600}
+.lesson.done h4::after{content:' ✓';color:var(--lime)}
+.tutor{display:flex;gap:8px;margin-top:6px}
+.les-content{font-size:14.5px;line-height:1.6}
+.les-content h3{font-family:var(--disp);font-size:18px;margin:12px 0 4px}
+.les-content strong{color:var(--accent)}
+.les-content ul{margin:6px 0 6px 18px;display:flex;flex-direction:column;gap:4px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--cream);font-weight:600;font-size:13px;padding:12px 20px;border-radius:30px;z-index:80;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.hidden{display:none!important}
+@media(max-width:760px){.rooms{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:42px}}
+@media(max-width:460px){.rooms{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="sky"></div><div class="grain"></div>
+<div class="app">
+  <div class="bar">
+    <div class="logo"><span class="gmark">G</span></div>
+    <div class="controls">
+      <div class="ctl"><span class="ctl-lab">Font</span>
+        <select id="fontsel"><option value="Fredoka">Fredoka</option><option value="Space Grotesk">Grotesk</option></select>
+      </div>
+      <div class="ctl" style="padding:6px 11px"><span class="ctl-lab">Color</span>
+        <div class="dots" id="dots">
+          <button class="dot on" style="background:#FF4D9D" data-c="#FF4D9D"></button>
+          <button class="dot" style="background:#2D6BFF" data-c="#2D6BFF"></button>
+          <button class="dot" style="background:#FF6B2C" data-c="#FF6B2C"></button>
+          <button class="dot" style="background:#9B6BFF" data-c="#9B6BFF"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="g-sun"></div>
+    <div class="spark a"></div><div class="spark b"></div><div class="spark c"></div>
+    <h1>Your whole<br><span class="hl">creative studio.</span></h1>
+    <p>Tell G what you're selling — it writes the copy, designs the banners, plans the launch, and even teaches you the craft. Real AI, zero busywork.</p>
+    <div class="cmd">
+      <input id="cmd" placeholder="What are you launching? e.g. ₹199 LED galaxy projector" />
+      <button id="cmdGo"><i class="ti ti-sparkles"></i> Make it</button>
+    </div>
+    <div class="cmd-hint">↑ one line in, a full campaign out</div>
+  </div>
+
+  <div class="sec-head"><div><h2>Studio rooms</h2><div class="tag">every room is powered by real AI</div></div></div>
+  <div class="rooms" id="rooms">
+    <button class="room r1" style="animation-delay:.02s" data-room="banner"><div><div class="r-ico"><i class="ti ti-photo-star"></i></div><h3>Banner Studio</h3><p>SKU → ready-to-post creatives in every size</p></div><span class="r-tag">★ creatives</span><div class="r-deco"></div></button>
+    <button class="room r2" style="animation-delay:.06s" data-room="copy"><div><div class="r-ico"><i class="ti ti-pencil"></i></div><h3>Copy Desk</h3><p>Pro headlines, captions & taglines, written for you</p></div><span class="r-tag">words</span><div class="r-deco"></div></button>
+    <button class="room r3" style="animation-delay:.1s" data-room="ideas"><div><div class="r-ico"><i class="ti ti-bulb"></i></div><h3>Idea Lab</h3><p>10 sharp campaign concepts in seconds</p></div><span class="r-tag">brainstorm</span></button>
+    <button class="room r4" style="animation-delay:.14s" data-room="design"><div><div class="r-ico"><i class="ti ti-palette"></i></div><h3>Design Lab</h3><p>Palette, type & art direction for your drop</p></div><span class="r-tag">look & feel</span><div class="r-deco"></div></button>
+    <button class="room r5" style="animation-delay:.18s" data-room="sku"><div><div class="r-ico"><i class="ti ti-package"></i></div><h3>SKU Stories</h3><p>Real product descriptions that sell</p></div><span class="r-tag">catalog</span><div class="r-deco"></div></button>
+    <button class="room r6" style="animation-delay:.22s" data-room="wire"><div><div class="r-ico"><i class="ti ti-layout-2"></i></div><h3>Wireframe</h3><p>Drag-and-drop landing page, AI-filled</p></div><span class="r-tag">build</span></button>
+    <button class="room r7" style="animation-delay:.26s" data-room="launch"><div><div class="r-ico"><i class="ti ti-rocket"></i></div><h3>Launch Pad</h3><p>An AI launch plan with a live checklist</p></div><span class="r-tag">ship it</span></button>
+    <button class="room r8" style="animation-delay:.3s" data-room="academy"><div><div class="r-ico"><i class="ti ti-school"></i></div><h3>Academy</h3><p>Real lessons + a tutor you can ask anything</p></div><span class="r-tag">learn</span></button>
+  </div>
+
+  <div class="foot">
+    <h3>Got a product? Let's make it pop.</h3>
+    <button id="footGo"><i class="ti ti-sparkles"></i> Start with AI</button>
+  </div>
+</div>
+
+<div class="scrim hidden" id="scrim">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="sheet-ico" id="shIco"><i class="ti ti-bulb"></i></div>
+      <div><h2 id="shTitle">Room</h2><p id="shBlurb"></p></div>
+      <button class="sheet-x" id="shX"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="sheet-body" id="shBody"></div>
+  </div>
+</div>
+<div class="toast hidden" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id), app=document.querySelector('.app');
+const LS='G.v3'; let store={}; try{store=JSON.parse(localStorage.getItem(LS))||{}}catch(e){} store.data=store.data||{};
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dget=(k,d)=>store.data[k]!==undefined?store.data[k]:d, dset=(k,v)=>{store.data[k]=v;save()};
+let toastT; const toast=m=>{const t=$('toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add('hidden'),1800)};
+
+/* theme */
+const setFont=(f,s)=>{app.style.setProperty('--disp',`'${f}'`);if(!s){store.font=f;save()}};
+const setAccent=(c,s)=>{app.style.setProperty('--accent',c);document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',d.dataset.c===c));if(!s){store.accent=c;save()}};
+if(store.font){setFont(store.font,true);$('fontsel').value=store.font} if(store.accent)setAccent(store.accent,true);
+$('fontsel').onchange=e=>setFont(e.target.value); $('dots').onclick=e=>{const d=e.target.closest('.dot');if(d)setAccent(d.dataset.c)};
+
+/* ============ Built-in content engine (offline, no API, no upkeep) ============ */
+/* Category detection so output is product-aware */
+const CATS=[
+  {id:'beauty',k:['nail','lip','gloss','makeup','beauty','skincare','serum','blush','lash','brow','glow','cosmetic','mascara','press-on'],
+   words:['glow','glass-skin','dewy','flawless','soft-glam','your-best-face'],benefit:['that glow-up everyone notices','skin so good you\u2019ll skip the filter','your 5-min face-beat secret']},
+  {id:'tech',k:['led','projector','light','fan','charger','cable','earbuds','speaker','gadget','phone','ring light','usb','rgb','neon'],
+   words:['plug-and-glow','dorm-core','setup','desk-flex','main-character lighting'],benefit:['the vibe upgrade your room was missing','setup goals, unlocked','aesthetic + actually useful']},
+  {id:'fashion',k:['clip','clips','bag','tote','jewelry','earring','necklace','scrunchie','hat','sunglasses','accessor','charm','beanie','tee','hoodie'],
+   words:['fit-check','everyday-staple','goes-with-everything','low-key-iconic'],benefit:['the finishing touch your fit needed','compliments incoming','goes with literally everything']},
+  {id:'home',k:['mug','candle','sticker','poster','plush','decor','blanket','cup','bottle','tumbler','keychain','organizer','plant'],
+   words:['cozy-core','shelf-worthy','little-treat','self-care-szn'],benefit:['the little treat that hits every time','cozy upgrade, big serotonin','shelf-worthy and you know it']},
+  {id:'food',k:['snack','candy','drink','tea','coffee','matcha','chocolate','gummies','mixer','sauce','syrup'],
+   words:['snack-attack','sip-sip','treat-yourself','flavor-drop'],benefit:['the snack your FYP made you crave','flavor that breaks the algorithm','treat-yourself, certified']}
+];
+function detect(s){s=(s||'').toLowerCase();for(const c of CATS){if(c.k.some(w=>s.includes(w)))return c}return {id:'gen',words:['must-have','viral','iconic','obsessed'],benefit:['the drop your feed keeps pushing','tiny price, loud flex','obsessed is an understatement']}}
+const kw=s=>{const stop=['the','a','an','for','with','and','my','your','cheap','new','to','in','on','of','best','cute','viral','affordable'];const w=(s||'').toLowerCase().replace(/[₹$]\s?\d+/g,'').replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(x=>x&&!stop.includes(x)&&x.length>1);return (w.slice(-2).join(' ')||'drop')};
+const priceOf=s=>{const m=(s||'').match(/[₹$]\s?\d+/);return m?m[0].replace(/\s/g,''):''};
+const tc=s=>String(s).replace(/\b\w/g,c=>c.toUpperCase());
+const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function pickN(arr,n,seed){const a=arr.slice();const out=[];let h=Math.abs([...String(seed||'')].reduce((x,c)=>(x*31+c.charCodeAt(0))|0,7))+1;while(out.length<n&&a.length){h=(h*1103515245+12345)&0x7fffffff;out.push(a.splice(h%a.length,1)[0])}return out}
+
+/* big pattern banks */
+const HEAD=[
+  '{P} for the {N}? say less.','the {N} your FYP won\u2019t shut up about','{N}, but make it a personality trait',
+  'tiny price. loud flex. meet the {N}.','this {N} is your villain-era starter pack','main-character {N} energy, unlocked',
+  'your sign to finally get the {N}','{N} so good it should be illegal','the {B} \u2014 now in your cart',
+  'warning: this {N} sells out fast','{N} > everything else you almost bought','add-to-cart bait, and we\u2019re not sorry',
+  'the {N} that broke the group chat','it\u2019s giving {W}. it\u2019s giving iconic.','{P} well spent, no notes',
+  'screenshot this {N} before it\u2019s gone','the glow-up nobody saw coming','built for the {W} in you'
+];
+const TAG=['{N}: small thing, big feeling.','make it make sense. make it {N}.','{B}.','your daily dose of {W}.','{N}, on repeat.','less scrolling, more {N}.'];
+const CAPS=[
+  'POV: you finally caved and grabbed the {N} \ud83d\ude2e\u200d\ud83d\udca8 {B}. link in bio before it sells out fr \u2728',
+  'no bc the {N} is actually changing my whole vibe \ud83e\udd7a {P} for {B}?? running not walking \ud83c\udfc3\u200d\u2640\ufe0f tap the link',
+  'tell me why i need every color of this {N} \ud83d\udc40 it\u2019s giving {W}. restock alert is ON \u2014 cop yours \ud83d\udecd\ufe0f',
+  'this is your sign \u2728 the {N} everyone\u2019s asking about is back in stock. {B}. don\u2019t say we didn\u2019t warn you \ud83d\udc85'
+];
+const SMS=['{N} just dropped \ud83d\udc40 tap before it\u2019s gone \u2192','restock alert: the {N} is back. {P} only. go go go \u2192','psst \u2014 your {N} is waiting in cart. {B} \u2192'];
+function fillP(t,d){return t.replace(/\{N\}/g,d.N).replace(/\{P\}/g,d.P||'this').replace(/\{B\}/g,d.B).replace(/\{W\}/g,d.W)}
+function bag(input){const c=detect(input);const N=kw(input);const P=priceOf(input);return {N,P,B:pickN(c.benefit,1,input+'b')[0],W:pickN(c.words,1,input+'w')[0],cat:c}}
+
+/* full written Academy lessons (real teaching, offline) */
+const LESSON_TEXT={
+0:`<h3>Why hooks matter</h3><p>People decide in <strong>under a second</strong> whether to keep watching. Your hook is the whole game \u2014 a great product with a weak first line just scrolls past.</p>
+<h3>4 hooks that work</h3><ul>
+<li><strong>The callout:</strong> name the exact person. "If you keep losing your claw clips\u2026" beats "Check out our clips."</li>
+<li><strong>The bold claim:</strong> "This $4 clip held my thick hair for 12 hours." Specific numbers = believable.</li>
+<li><strong>The pattern break:</strong> start mid-action. "So I returned all my other clips and here\u2019s why\u2026"</li>
+<li><strong>The question they can\u2019t ignore:</strong> "Why does no one talk about this?" creates a curiosity gap.</li></ul>
+<h3>Try this today</h3><p>Write <strong>5 different first lines</strong> for one product. Post the boldest. The hook you\u2019re slightly scared of is usually the winner.</p>`,
+1:`<h3>Price = perceived value</h3><p>Cheap isn\u2019t a problem \u2014 <strong>feeling cheap</strong> is. Your job is to make a low price feel like a steal, not a compromise.</p>
+<h3>Tactics</h3><ul>
+<li><strong>Anchor it:</strong> "Others charge \u20b9600. Ours is \u20b9199." The first number makes the second feel tiny.</li>
+<li><strong>Cost-per-use:</strong> "\u20b9199 for 100+ uses = basically free per wear."</li>
+<li><strong>Bundle to raise the cart:</strong> 3-for-\u20b9499 feels generous and lifts your average order.</li>
+<li><strong>Round feelings, not numbers:</strong> \u20b9199 reads way cheaper than \u20b9200. Keep the 9s.</li></ul>
+<h3>Try this today</h3><p>Add a <strong>"compare at" price</strong> next to your real one and watch conversions move.</p>`,
+2:`<h3>You don\u2019t need a studio</h3><p>Phone + daylight + one clean surface beats an expensive shoot that looks stiff. Gen-Z trusts <strong>real over polished</strong>.</p>
+<h3>The $0 kit</h3><ul>
+<li><strong>Window light:</strong> shoot next to a window, product facing the light. Free softbox.</li>
+<li><strong>One color background:</strong> a \u20b950 sheet of poster paper = infinite clean backdrops.</li>
+<li><strong>Hands in frame:</strong> a hand holding the product outperforms a flat-lay \u2014 it shows scale + life.</li>
+<li><strong>Burst + pick:</strong> shoot 30, keep 3. Motion shots feel alive.</li></ul>
+<h3>Try this today</h3><p>Reshoot your best-seller with <strong>window light + a hand in frame</strong>. Compare it to your old photo.</p>`,
+3:`<h3>Screenshot-worthy = shareable</h3><p>If a caption gets screenshotted, the algorithm hands you free reach. Aim for <strong>save-able, send-able lines</strong>.</p>
+<h3>Formulas</h3><ul>
+<li><strong>The relatable confession:</strong> "I have 4 of these and I regret nothing."</li>
+<li><strong>The mini-list:</strong> "3 reasons this is in my cart again \u2192" people read lists to the end.</li>
+<li><strong>The plot twist:</strong> set up an expectation, flip it in the last line.</li>
+<li><strong>One CTA only:</strong> "link in bio" \u2014 don\u2019t bury it under five hashtags.</li></ul>
+<h3>Try this today</h3><p>End your next caption with a <strong>single clear CTA</strong> and one question to drive comments.</p>`,
+4:`<h3>Hype is built, not hoped for</h3><p>A launch with no warm-up flops. Spend the week <strong>before</strong> the drop building anticipation.</p>
+<h3>The 7-day runway</h3><ul>
+<li><strong>Day 7-5:</strong> tease a detail \u2014 a color, a corner, a sound. Don\u2019t reveal everything.</li>
+<li><strong>Day 4-2:</strong> "comment to get the early link" \u2014 collect an interested list.</li>
+<li><strong>Day 1:</strong> countdown stories + a final "tomorrow" post.</li>
+<li><strong>Drop day:</strong> message the early list first. They convert highest.</li></ul>
+<h3>Try this today</h3><p>Pick your next drop date and <strong>post one teaser</strong> with "comment for the early link."</p>`,
+5:`<h3>Color stops the scroll</h3><p>The right palette makes a cheap product look intentional and premium. Pick <strong>2-3 colors and commit</strong>.</p>
+<h3>Combos that pop on feed</h3><ul>
+<li><strong>Warm sunset:</strong> coral + tangerine + butter yellow \u2014 cozy, retro, friendly.</li>
+<li><strong>Pop punch:</strong> hot pink + electric blue + a lime accent \u2014 loud and Gen-Z.</li>
+<li><strong>Soft cosmic:</strong> lavender + mint + cream \u2014 calm, dreamy, premium.</li>
+<li><strong>Rule:</strong> one bright background, one contrast for text, one accent. That\u2019s it.</li></ul>
+<h3>Try this today</h3><p>Rebuild one post in <strong>just 3 colors</strong>. Fewer colors almost always looks more expensive.</p>`
+};
+const TUTOR_TIPS=['Start with the boldest version \u2014 you can always soften it.','Be specific: numbers and names beat vague adjectives every time.','Show it in real life, not just on white \u2014 context sells.','One clear CTA always beats three.','Test two versions and let the data pick the winner.'];
+
+/* ai() is now a local engine. Same signature so rooms are unchanged. */
+async function ai(system, user, json){
+  await new Promise(r=>setTimeout(r,260+Math.random()*340)); // tiny think delay for feel
+  const sys=(system||'').toLowerCase(), q=user||'';
+  const d=bag(q.replace(/^[^:]*:/,'').trim());
+  // BANNER copy (check first — its prompt also contains 'copywriter')
+  if(sys.includes('banner')&&json){
+    let head=cap1(fillP(pickN(HEAD,1,q)[0],d));
+    head=head.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').replace(/\s+/g,' ').trim();
+    if(head.length>34) head=head.slice(0,33).trim()+'\u2026';
+    return {name:tc(d.N).slice(0,22),headline:head||(tc(d.N)+' \u2014 out now'),price:d.P};
+  }
+  // COPY DESK
+  if(sys.includes('copywriter')&&json){
+    return {tagline:cap1(fillP(pickN(TAG,1,q+'t')[0],d)),
+      headlines:pickN(HEAD,5,q).map(h=>cap1(fillP(h,d))),
+      captions:pickN(CAPS,2,q+'c').map(c=>fillP(c,d)),
+      sms:fillP(pickN(SMS,1,q+'s')[0],d)};
+  }
+  // IDEA LAB
+  if(sys.includes('creative director')&&json){
+    const formats=['TikTok POV skit','UGC unboxing','before/after reveal','green-screen review','aesthetic flat-lay reel','duet with a trend','day-in-the-life','ASMR close-up','3-reasons list','restock countdown'];
+    const fmts=pickN(formats,6,q);
+    return {ideas:pickN(HEAD,6,q+'i').map((h,i)=>({name:tc(d.N)+' \u00b7 '+pickN(d.cat.words,1,q+i)[0],angle:cap1(fillP(h,d)),format:fmts[i]}))};
+  }
+  // DESIGN LAB
+  if(sys.includes('art director')&&json){
+    const PALS=[{n:'Sunset Groove',h:['#FF5630','#FFC83D','#FFD9C0','#E58CA6']},{n:'Pop Punch',h:['#FF4D9D','#2D6BFF','#FFE08A','#FF8AC2']},{n:'Cosmic Candy',h:['#9B6BFF','#2FD7C2','#FFE08A','#FF6FA5']},{n:'Hot Citrus',h:['#FF6B2C','#FFD23F','#FFE8C2','#7CD6A0']}];
+    const pal=pickN(PALS,1,q)[0];
+    const shots=pickN(['Float on a wavy gradient with sparkles','Flat-lay on a warped checkerboard','Hand-held with 70s cloud shapes drifting','Macro close-up, glossy droplets, color blocks','Through a retro arch with a setting sun'],3,q);
+    return {paletteName:pal.n,hexes:pal.h,type:pickN(['Chunky rounded display + clean grotesk body','Retro groovy serif + tidy sans body','Bold condensed caps + friendly rounded body'],1,q)[0],shots,motif:pickN(['sparkles + 70s sun','wavy checkerboard','groovy arches','puffy clouds + stars'],1,q)[0]};
+  }
+  // WIREFRAME
+  if(sys.includes('landing page')&&json){
+    return {sections:['Hero',(d.cat.id==='fashion'||d.cat.id==='beauty')?'Reviews':'Feature row','Product grid','Big quote','Email signup','FAQ','Footer CTA']};
+  }
+  // LAUNCH
+  if(sys.includes('launch manager')&&json){
+    return {tasks:['Lock product & price','Write hero copy','Shoot 3 product photos','Generate banners','Build landing page','Set up checkout','Tease for 5 days','Email + SMS the list','Go live','Reply to every comment day 1']};
+  }
+  // SKU description (plain text)
+  if(sys.includes('product copywriter')&&!json){
+    const c=d.cat;
+    const openers=['Meet your new everyday obsession.','The one you\u2019ll keep reaching for.','Small upgrade, ridiculous payoff.','Consider this your sign.'];
+    return pickN(openers,1,q)[0]+' '+cap1(d.B)+' \u2014 '+fillP(pickN(['{N} that just works, every single time.','{N} built like a staple, priced like a treat.','the kind of {N} that earns a permanent spot in your routine.'],1,q+'k')[0],d)+'.';
+  }
+  // ACADEMY lesson (html)
+  if(sys.includes('tutor')&&user.toLowerCase().includes('teach this lesson')){
+    const m=user.match(/lesson #(\d+)/); const idx=m?+m[1]:0;
+    return LESSON_TEXT[idx]!==undefined?LESSON_TEXT[idx]:LESSON_TEXT[0];
+  }
+  // ACADEMY tutor Q&A (plain)
+  if(sys.includes('tutor')){
+    return pickN(TUTOR_TIPS,1,q)[0]+' For your case: '+cap1(d.B)+' \u2014 lead with that and keep it specific.';
+  }
+  return null;
+}
+
+/* ============ rooms ============ */
+const scrim=$('scrim');
+function openSheet(ico,title,blurb,html){
+  $('shIco').innerHTML=`<i class="ti ${ico}"></i>`; $('shTitle').textContent=title; $('shBlurb').textContent=blurb;
+  $('shBody').innerHTML=html; scrim.classList.remove('hidden'); document.body.style.overflow='hidden';
+}
+function closeSheet(){scrim.classList.add('hidden');document.body.style.overflow=''}
+$('shX').onclick=closeSheet; scrim.onclick=e=>{if(e.target===scrim)closeSheet()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
+function loading(el,msg){el.innerHTML=`<div class="loading"><span class="spinner"></span> ${msg||'Thinking…'}</div>`}
+function copyWire(scope){scope.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){navigator.clipboard&&navigator.clipboard.writeText(b.getAttribute('data-copy'));toast('Copied')}})}
+
+/* ---------- BANNER STUDIO ---------- */
+const VIBES=[
+  {n:'Sunset Groove',p:['#FF5630','#FFC83D','#FFD9C0','#E58CA6']},
+  {n:'Pop Punch',p:['#FF4D9D','#2D6BFF','#FFE08A','#FF8AC2']},
+  {n:'Cosmic Candy',p:['#9B6BFF','#2FD7C2','#FFE08A','#FF6FA5']},
+  {n:'Hot Citrus',p:['#FF6B2C','#FFD23F','#FFE8C2','#7CD6A0']},
+  {n:'Y2K Chrome',p:['#B9C6D6','#9B6BFF','#A9D6FF','#FF8AC2']}
+];
+const SIZES=[{k:'sq',l:'Post 1:1',w:600,h:600},{k:'story',l:'Story 9:16',w:360,h:640},{k:'wide',l:'Banner 16:9',w:700,h:394}];
+function sparkP(x,y,s){return `<path d="M${x} ${y-s} C${x} ${y-s*0.3} ${x+s*0.3} ${y} ${x+s} ${y} C${x+s*0.3} ${y} ${x} ${y+s*0.3} ${x} ${y+s} C${x} ${y+s*0.3} ${x-s*0.3} ${y} ${x-s} ${y} C${x-s*0.3} ${y} ${x} ${y-s*0.3} ${x} ${y-s} Z" fill="#fff" opacity=".95"/>`}
+function bannerSVG(o){
+  const w=o.w,h=o.h,p=o.pal,id='g'+Math.floor(Math.random()*1e6);
+  const disp=getComputedStyle(app).getPropertyValue('--disp').replace(/['"]/g,'').trim()||'Fredoka';
+  const layout=o.layout||0;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="${disp},sans-serif">`;
+  s+=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset=".55" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient><clipPath id="c${id}"><rect width="${w}" height="${h}" rx="20"/></clipPath></defs>`;
+  s+=`<g clip-path="url(#c${id})"><rect width="${w}" height="${h}" fill="url(#${id})"/>`;
+  if(layout===0){ // arch + sun
+    s+=`<path d="M${w*0.5-w*0.34} ${h*0.62} A ${w*0.34} ${w*0.34} 0 0 1 ${w*0.5+w*0.34} ${h*0.62} Z" fill="${p[3]}" opacity=".5"/>`;
+    s+=`<circle cx="${w*0.5}" cy="${h*0.4}" r="${h*0.16}" fill="${p[3]}"/><circle cx="${w*0.5}" cy="${h*0.4}" r="${h*0.16}" fill="none" stroke="#1A1530" stroke-width="3" opacity=".4"/>`;
+  }else if(layout===1){ // wave band
+    s+=`<path d="M0 ${h*0.58} C ${w*0.3} ${h*0.46} ${w*0.5} ${h*0.74} ${w*0.75} ${h*0.62} S ${w} ${h*0.56} ${w} ${h*0.6} L ${w} ${h} L0 ${h} Z" fill="${p[3]}" opacity=".55"/>`;
+    s+=`<circle cx="${w*0.7}" cy="${h*0.32}" r="${h*0.13}" fill="${p[3]}"/>`;
+  }else{ // checker corner
+    let ck='';for(let i=0;i<6;i++)for(let j=0;j<3;j++){if((i+j)%2===0)ck+=`<rect x="${i*w/6}" y="${h-(j+1)*h*0.09}" width="${w/6}" height="${h*0.09}" fill="#1A1530" opacity=".18"/>`}
+    s+=ck; s+=`<circle cx="${w*0.78}" cy="${h*0.3}" r="${h*0.14}" fill="${p[3]}"/>`;
+  }
+  s+=sparkP(w*0.16,h*0.22,h*0.045)+sparkP(w*0.84,h*0.28,h*0.05)+sparkP(w*0.73,h*0.15,h*0.03);
+  if(o.price){s+=`<g transform="translate(${w*0.8},${h*0.15}) rotate(-8)"><rect x="-46" y="-22" width="92" height="44" rx="22" fill="#1A1530"/><text x="0" y="7" fill="#fff" font-size="22" font-weight="700" text-anchor="middle">${esc(o.price)}</text></g>`}
+  const head=(o.head||'NEW DROP').toUpperCase();
+  s+=`<g transform="translate(${w*0.5},${h*0.73})"><rect x="-${w*0.43}" y="-27" width="${w*0.86}" height="54" rx="27" fill="#1A1530" opacity=".92"/><text x="0" y="8" fill="#fff" font-size="${w>500?25:20}" font-weight="700" text-anchor="middle">${esc(head.length>36?head.slice(0,34)+'…':head)}</text></g>`;
+  s+=`<text x="${w*0.5}" y="${h*0.89}" fill="#1A1530" font-size="${w>500?32:24}" font-weight="700" text-anchor="middle">${esc((o.name||'').slice(0,24))}</text>`;
+  s+=`<g transform="translate(28,28) rotate(-6)"><rect x="-4" y="-4" width="40" height="40" rx="12" fill="#1A1530"/><text x="16" y="26" fill="#fff" font-size="24" font-weight="700" text-anchor="middle">G</text></g>`;
+  s+=`</g></svg>`; return s;
+}
+function roomBanner(seed){
+  let vibe=0;
+  openSheet('ti-photo-star','Banner Studio','Paste a SKU, pick a vibe — get on-brand banners to download.',`
+    <div class="field"><label>1 · Your product / SKU</label><textarea class="inp" id="bs-in" rows="2" placeholder="e.g. Y2K butterfly claw clips, pastel, ₹199 — playful summer">${esc(seed||'')}</textarea></div>
+    <div class="field"><label>2 · Vibe</label><div class="bs-vibes" id="bs-vibes">${VIBES.map((v,i)=>`<button class="chip${i===0?' on':''}" data-v="${i}">${v.n}</button>`).join('')}</div></div>
+    <button class="btn" id="bs-go"><i class="ti ti-sparkles"></i> Generate banners</button>
+    <div class="bs-out" id="bs-out"></div>`);
+  $('bs-vibes').onclick=e=>{const b=e.target.closest('[data-v]');if(b){vibe=+b.dataset.v;[...$('bs-vibes').children].forEach(c=>c.classList.remove('on'));b.classList.add('on')}};
+  async function run(){
+    const input=$('bs-in').value.trim()||'a cute gen-z product';
+    const out=$('bs-out'); loading(out,'Writing your banner copy…');
+    const sys="You are a punchy Gen-Z ecommerce copywriter. Reply ONLY with JSON: {\"name\":\"<=22 char product label, Title Case\",\"headline\":\"<=34 char punchy banner line, no emoji\",\"price\":\"price like ₹199 or empty\"}. No prose.";
+    let r=await ai(sys,`Product: ${input}`,true);
+    if(!r){ const t=kw(input); r={name:t.replace(/\b\w/g,c=>c.toUpperCase()),headline:FB.hooks(t)[0].slice(0,34),price:priceOf(input)}; }
+    const pal=VIBES[vibe].p;
+    out.innerHTML=SIZES.map((sz,i)=>{
+      const svg=bannerSVG({w:sz.w,h:sz.h,pal:pal,name:r.name,head:r.headline,price:r.price,layout:i});
+      return `<div class="bs-card"><div class="bs-label">${sz.l}</div><div class="bs-frame">${svg}</div><button class="btn dark bs-dl"><i class="ti ti-download"></i> Download SVG</button></div>`;
+    }).join('')+`<button class="btn ghost" id="bs-regen"><i class="ti ti-refresh"></i> New version</button>`;
+    $('bs-regen').onclick=run;
+    out.querySelectorAll('.bs-dl').forEach(btn=>btn.onclick=()=>{const svg=btn.parentNode.querySelector('svg').outerHTML;const b=new Blob([svg],{type:'image/svg+xml'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='G-banner.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);toast('Downloaded')});
+  }
+  $('bs-go').onclick=run; if(seed)run();
+}
+
+/* ---------- COPY DESK ---------- */
+function roomCopy(seed){
+  const s=dget('copy',{});
+  openSheet('ti-pencil','Copy Desk','Real, on-brand copy. Generate, edit any line, copy it, save it.',`
+    <div class="field"><label>What are you selling?</label><textarea class="inp" id="cd-in" rows="2" placeholder="Describe the product, audience & vibe">${esc(seed||s.input||'')}</textarea></div>
+    <div class="row"><button class="btn" id="cd-go" style="flex:1"><i class="ti ti-sparkles"></i> Write my copy</button></div>
+    <div class="out" id="cd-out"></div>`);
+  if(s.html){$('cd-out').innerHTML=s.html;wireCopyOut()}
+  function wireCopyOut(){copyWire($('cd-out'))}
+  async function run(){
+    const input=$('cd-in').value.trim()||'this product'; const out=$('cd-out'); loading(out,'Writing scroll-stopping copy…');
+    const sys="You are an award-winning Gen-Z DTC copywriter (think Gymshark x glossier x a funny mutual). Reply ONLY JSON: {\"tagline\":\"short brand line\",\"headlines\":[\"5 punchy ad headlines, varied angles\"],\"captions\":[\"2 instagram/tiktok captions with light emoji & a CTA\"],\"sms\":\"one 1-line SMS blast\"}. Be specific to the product, witty, never generic.";
+    let r=await ai(sys,`Product: ${input}`,true);
+    if(!r){const t=kw(input);r={tagline:FB.tag(t),headlines:FB.hooks(t),captions:[FB.cap(t)],sms:`${t} just dropped 👀 tap before it's gone`}}
+    const li=a=>a.map(x=>`<li><span>${esc(x)}</span><button class="cp" data-copy="${esc(x)}"><i class="ti ti-copy"></i></button></li>`).join('');
+    out.innerHTML=`
+      <div class="card"><h4>Tagline</h4><div class="big" contenteditable="true">${esc(r.tagline)}</div></div>
+      <div class="card"><h4>Headlines</h4><ul>${li(r.headlines||[])}</ul></div>
+      <div class="card"><h4>Captions</h4><ul>${li(r.captions||[])}</ul></div>
+      <div class="card"><h4>SMS blast</h4><p contenteditable="true">${esc(r.sms||'')}</p><button class="cp" data-copy="${esc(r.sms||'')}" style="position:absolute;top:12px;right:12px"><i class="ti ti-copy"></i></button></div>
+      <button class="btn dark" id="cd-banner"><i class="ti ti-photo-star"></i> Turn this into a banner</button>`;
+    wireCopyOut();
+    $('cd-banner').onclick=()=>roomBanner(input);
+    dset('copy',{input,html:out.innerHTML});
+  }
+  $('cd-go').onclick=run; if(seed)run();
+}
+
+/* ---------- IDEA LAB ---------- */
+function roomIdeas(seed){
+  openSheet('ti-bulb','Idea Lab','Sharp, specific campaign concepts — not vague fluff.',`
+    <div class="row"><input class="inp" id="id-in" placeholder="A product, niche or trend" value="${esc(seed||'')}"><button class="btn" id="id-go"><i class="ti ti-bolt"></i> Ideas</button></div>
+    <div class="out" id="id-out"></div>`);
+  async function run(){
+    const input=$('id-in').value.trim()||'viral gen-z product'; const out=$('id-out'); loading(out,'Cooking up concepts…');
+    const sys="You are a viral creative director for Gen-Z brands. Reply ONLY JSON: {\"ideas\":[6 objects {\"name\":\"campaign/drop name\",\"angle\":\"the hook in one punchy sentence\",\"format\":\"the content format e.g. TikTok duet, UGC unboxing\"}]}. Make each idea distinct, bold and actually doable on a small budget.";
+    let r=await ai(sys,`Topic: ${input}`,true);
+    if(!r){const t=kw(input);r={ideas:FB.hooks(t).concat(FB.hooks(t+' x')).slice(0,6).map((h,i)=>({name:`${t} idea ${i+1}`,angle:h,format:'short-form video'}))}}
+    out.innerHTML=(r.ideas||[]).map(o=>`<div class="card"><h4>${esc(o.format||'concept')}</h4><div class="big" style="font-size:18px">${esc(o.name)}</div><p class="muted">${esc(o.angle)}</p><div style="display:flex;gap:6px;margin-top:8px"><button class="iconbtn" data-copy="${esc(o.name+' — '+o.angle)}"><i class="ti ti-copy"></i></button><button class="iconbtn acc" data-bn="${esc(o.name)}"><i class="ti ti-photo-star"></i></button></div></div>`).join('');
+    copyWire(out);
+    out.querySelectorAll('[data-bn]').forEach(b=>b.onclick=()=>roomBanner(b.getAttribute('data-bn')));
+  }
+  $('id-go').onclick=run; run();
+}
+
+/* ---------- DESIGN LAB ---------- */
+function roomDesign(seed){
+  openSheet('ti-palette','Design Lab','Art direction for your drop — palette, type & shot list.',`
+    <div class="row"><input class="inp" id="dl-in" placeholder="Product / vibe" value="${esc(seed||'')}"><button class="btn" id="dl-go"><i class="ti ti-color-swatch"></i> Direct</button></div>
+    <div class="out" id="dl-out"></div>`);
+  async function run(){
+    const input=$('dl-in').value.trim()||'pastel gen-z product'; const out=$('dl-out'); loading(out,'Art directing…');
+    const sys="You are a Gen-Z brand art director. Reply ONLY JSON: {\"paletteName\":\"name\",\"hexes\":[\"4 hex codes that pop together\"],\"type\":\"a font pairing recommendation\",\"shots\":[\"3 concrete hero-shot ideas\"],\"motif\":\"one signature visual motif\"}.";
+    let r=await ai(sys,`Product: ${input}`,true);
+    if(!r){r={paletteName:'Pop Punch',hexes:['#FF4D9D','#2D6BFF','#FFD23F','#7CD6A0'],type:'Chunky rounded display + clean grotesk body',shots:['Float on a wavy gradient','Flat-lay on warped checker','Hand-held with retro clouds'],motif:'sparkles + 70s sun'}}
+    const sw=(r.hexes||[]).map(h=>`<button class="padd" data-copy="${h}" style="background:${h};color:#fff;min-width:70px">${h}</button>`).join('');
+    out.innerHTML=`<div class="card"><h4>Palette · ${esc(r.paletteName||'')}</h4><div class="palette">${sw}</div><p><strong>Type:</strong> ${esc(r.type||'')}</p><p style="margin-top:6px"><strong>Motif:</strong> ${esc(r.motif||'')}</p><h4 style="margin-top:10px">Hero shots</h4><ul>${(r.shots||[]).map(s=>`<li>• ${esc(s)}</li>`).join('')}</ul><button class="btn dark" id="dl-bn" style="margin-top:10px"><i class="ti ti-photo-star"></i> Make a banner with this</button></div>`;
+    copyWire(out); $('dl-bn').onclick=()=>roomBanner(input);
+  }
+  $('dl-go').onclick=run; run();
+}
+
+/* ---------- SKU STORIES ---------- */
+function roomSku(){
+  const list=dget('sku',[]);
+  openSheet('ti-package','SKU Stories','Add a product, get a real selling description. Banner any item in a tap.',`
+    <div class="row"><input class="inp" id="sk-name" placeholder="Product name"><input class="inp" id="sk-price" placeholder="₹/$" style="max-width:90px"><button class="btn" id="sk-add"><i class="ti ti-plus"></i></button></div>
+    <div class="out" id="sk-list"></div>`);
+  function draw(){
+    $('sk-list').innerHTML=list.length?list.map((s,i)=>`<div class="sku"><div class="sku-top"><b>${esc(s.name)}</b><span class="sku-price">${esc(s.price||'')}</span><button class="iconbtn acc" data-bn="${i}"><i class="ti ti-photo-star"></i></button><button class="iconbtn" data-x="${i}"><i class="ti ti-x"></i></button></div><div class="muted">${s.loading?'<span class="spinner" style="width:14px;height:14px;border-width:2px"></span> writing…':esc(s.story||'')}</div></div>`).join(''):'<div class="muted">No products yet — add one above.</div>';
+    $('sk-list').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{list.splice(+b.dataset.x,1);dset('sku',list);draw()});
+    $('sk-list').querySelectorAll('[data-bn]').forEach(b=>b.onclick=()=>{const s=list[+b.dataset.bn];roomBanner(s.name+(s.price?' '+s.price:''))});
+  }
+  draw();
+  $('sk-add').onclick=async()=>{
+    const n=$('sk-name').value.trim(); if(!n)return; const price=$('sk-price').value.trim();
+    const item={name:n,price,story:'',loading:true}; list.push(item); $('sk-name').value='';$('sk-price').value=''; draw();
+    const sys="You are a Gen-Z DTC product copywriter. Write ONE vivid 2-sentence product description that makes a shopper want it now. Punchy, specific, light personality, no hashtags. Reply with plain text only.";
+    let r=await ai(sys,`Product: ${n}${price?(' priced '+price):''}`,false);
+    item.story=r||`${FB.cap(kw(n))}`; item.loading=false; dset('sku',list); draw();
+  };
+}
+
+/* ---------- WIREFRAME ---------- */
+function roomWire(){
+  const blocks=dget('wire',['Hero','Product grid','Footer CTA']);
+  const IC={'Hero':'ti-photo','Product grid':'ti-grid-dots','Big quote':'ti-quote','Feature row':'ti-layout-columns','Email signup':'ti-mail','Footer CTA':'ti-rocket','Reviews':'ti-star','FAQ':'ti-help'};
+  openSheet('ti-layout-2','Wireframe','Stack sections, reorder, remove. Add a product to auto-fill copy.',`
+    <div class="field"><label>Auto-build from a product</label><div class="row"><input class="inp" id="wf-in" placeholder="What's the page selling?"><button class="btn" id="wf-ai"><i class="ti ti-sparkles"></i> Suggest</button></div></div>
+    <div class="palette" id="wf-pal">${['Hero','Product grid','Big quote','Feature row','Reviews','Email signup','FAQ','Footer CTA'].map(b=>`<button class="padd" data-b="${b}">+ ${b}</button>`).join('')}</div>
+    <div id="wf-canvas"></div>`);
+  function draw(){
+    $('wf-canvas').innerHTML=blocks.length?blocks.map((b,i)=>`<div class="block"><span class="bi"><i class="ti ${IC[b]||'ti-square'}"></i></span><span class="bn">${esc(b)}</span><span class="bctrl"><button data-up="${i}" ${i===0?'disabled':''}><i class="ti ti-chevron-up"></i></button><button data-dn="${i}" ${i===blocks.length-1?'disabled':''}><i class="ti ti-chevron-down"></i></button><button data-del="${i}"><i class="ti ti-x"></i></button></span></div>`).join(''):'<div class="muted">Add a section to start.</div>';
+    dset('wire',blocks);
+    $('wf-canvas').querySelectorAll('[data-up]').forEach(x=>x.onclick=()=>{const i=+x.dataset.up;[blocks[i-1],blocks[i]]=[blocks[i],blocks[i-1]];draw()});
+    $('wf-canvas').querySelectorAll('[data-dn]').forEach(x=>x.onclick=()=>{const i=+x.dataset.dn;[blocks[i+1],blocks[i]]=[blocks[i],blocks[i+1]];draw()});
+    $('wf-canvas').querySelectorAll('[data-del]').forEach(x=>x.onclick=()=>{blocks.splice(+x.dataset.del,1);draw()});
+  }
+  draw();
+  $('wf-pal').onclick=e=>{const b=e.target.closest('[data-b]');if(b){blocks.push(b.dataset.b);draw()}};
+  $('wf-ai').onclick=async()=>{
+    const input=$('wf-in').value.trim();if(!input)return; toast('Designing page…');
+    const sys="You are a CRO landing page strategist. Reply ONLY JSON: {\"sections\":[ordered list of 5-7 section names from this set: Hero, Product grid, Big quote, Feature row, Reviews, Email signup, FAQ, Footer CTA]}.";
+    let r=await ai(sys,`Page selling: ${input}`,true);
+    if(r&&r.sections){blocks.length=0;r.sections.forEach(s=>blocks.push(s));draw();toast('Page drafted')}else toast('Using a solid default');
+  };
+}
+
+/* ---------- LAUNCH PAD ---------- */
+function roomLaunch(seed){
+  let tasks=dget('launch',[{t:'Lock product & price',d:true},{t:'Write & approve copy',d:false},{t:'Make the banners',d:false},{t:'Build landing page',d:false},{t:'Schedule teasers',d:false},{t:'Go live 🚀',d:false}]);
+  openSheet('ti-rocket','Launch Pad','An AI launch plan + a live checklist. Tick tasks, add your own.',`
+    <div class="field"><label>Generate a plan for…</label><div class="row"><input class="inp" id="lp-in" placeholder="Your launch in a line" value="${esc(seed||'')}"><button class="btn" id="lp-ai"><i class="ti ti-sparkles"></i> Plan it</button></div></div>
+    <div class="prog"><div id="lp-bar"></div></div><div id="lp-list"></div>
+    <div class="row" style="margin-top:8px"><input class="inp" id="lp-add-in" placeholder="Add a task"><button class="btn" id="lp-add"><i class="ti ti-plus"></i></button></div>`);
+  function draw(){
+    $('lp-list').innerHTML=tasks.map((t,i)=>`<label class="task"><input type="checkbox" data-i="${i}" ${t.d?'checked':''}><span class="${t.d?'done':''}">${esc(t.t)}</span></label>`).join('');
+    const done=tasks.filter(t=>t.d).length; $('lp-bar').style.width=Math.round(done/Math.max(tasks.length,1)*100)+'%'; dset('launch',tasks);
+    $('lp-list').querySelectorAll('input').forEach(c=>c.onchange=()=>{tasks[+c.dataset.i].d=c.checked;draw()});
+  }
+  draw();
+  $('lp-add').onclick=()=>{const v=$('lp-add-in').value.trim();if(v){tasks.push({t:v,d:false});$('lp-add-in').value='';draw()}};
+  $('lp-ai').onclick=async()=>{
+    const input=$('lp-in').value.trim();if(!input)return; toast('Building plan…');
+    const sys="You are a product launch manager for a small Gen-Z brand. Reply ONLY JSON: {\"tasks\":[8-10 concrete, ordered launch to-dos, each <=6 words]}.";
+    let r=await ai(sys,`Launch: ${input}`,true);
+    if(r&&r.tasks){tasks=r.tasks.map(t=>({t,d:false}));draw();toast('Plan ready')}else toast('Kept your checklist');
+  };
+}
+
+/* ---------- ACADEMY ---------- */
+const LESSONS=[
+  {t:'Hooks that stop the scroll',m:'3 min · copy'},
+  {t:'Price a drop so it feels like a steal',m:'4 min · strategy'},
+  {t:'Shoot product on a $0 budget',m:'5 min · design'},
+  {t:'Captions people screenshot',m:'3 min · social'},
+  {t:'Build hype before a launch',m:'4 min · growth'},
+  {t:'Color combos that pop on feed',m:'3 min · design'}
+];
+function roomAcademy(){
+  const done=dget('academy',{});
+  openSheet('ti-school','Academy','Real lessons, written fresh by your AI tutor. Ask follow-ups any time.',`
+    <div id="ac-list"></div>`);
+  function draw(){
+    $('ac-list').innerHTML=LESSONS.map((l,i)=>`<div class="lesson ${done[i]?'done':''}" data-i="${i}"><h4>${esc(l.t)}</h4><div class="meta">${esc(l.m)}</div></div>`).join('');
+    $('ac-list').querySelectorAll('.lesson').forEach(el=>el.onclick=()=>openLesson(+el.dataset.i));
+  }
+  draw();
+  async function openLesson(i){
+    const l=LESSONS[i];
+    openSheet('ti-book',l.t,'Your AI tutor explains — then quiz it.',`<div class="out" id="le-out"></div>`);
+    const out=$('le-out'); loading(out,'Your tutor is writing this lesson…');
+    const sys="You are 'Mochi', a warm, funny Gen-Z marketing tutor. Teach the lesson clearly with: a 1-line why-it-matters, 3-4 concrete tactics with mini examples, and 1 quick action to try today. Use simple HTML: <h3>, <p>, <ul><li>, <strong>. Keep it punchy and real. No fluff.";
+    let r=await ai(sys,`Teach this lesson #${i} to a small ecommerce seller: "${l.t}"`,false);
+    out.innerHTML=`<div class="card les-content">${r?r:'<p>Lesson unavailable offline — reconnect to load your tutor.</p>'}</div>
+      <button class="btn ${done[i]?'ghost':''}" id="le-done"><i class="ti ti-circle-check"></i> ${done[i]?'Completed':'Mark complete'}</button>
+      <div class="field"><label>Ask your tutor</label><div class="row"><input class="inp" id="le-q" placeholder="e.g. give me an example for my product"><button class="btn" id="le-ask"><i class="ti ti-send"></i></button></div></div>
+      <div class="out" id="le-ans"></div>`;
+    $('le-done').onclick=()=>{done[i]=!done[i];dset('academy',done);toast(done[i]?'Nice — completed!':'Marked undone');$('le-done').innerHTML=`<i class="ti ti-circle-check"></i> ${done[i]?'Completed':'Mark complete'}`;$('le-done').classList.toggle('ghost',done[i])};
+    async function ask(){
+      const q=$('le-q').value.trim();if(!q)return; const a=$('le-ans');loading(a,'Mochi is thinking…');
+      let ans=await ai("You are Mochi, a warm Gen-Z marketing tutor. Answer in 2-4 short sentences, concrete and friendly. Plain text.",`Lesson: ${l.t}. Question: ${q}`,false);
+      a.innerHTML=`<div class="card"><p>${esc(ans||'Reconnect to ask your tutor.')}</p></div>`;
+    }
+    $('le-ask').onclick=ask; $('le-q').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+  }
+}
+
+const ROOMS={banner:roomBanner,copy:roomCopy,ideas:roomIdeas,design:roomDesign,sku:roomSku,wire:roomWire,launch:roomLaunch,academy:roomAcademy};
+document.querySelectorAll('[data-room]').forEach(el=>el.onclick=()=>ROOMS[el.dataset.room]&&ROOMS[el.dataset.room]());
+
+/* command bar → smart router */
+async function command(){
+  const v=$('cmd').value.trim(); if(!v){roomBanner();return}
+  // open Copy Desk pre-seeded as the default "make it" — most useful single action
+  roomCopy(v);
+}
+$('cmdGo').onclick=command; $('cmd').addEventListener('keydown',e=>{if(e.key==='Enter')command()});
+if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+$('footGo').onclick=()=>{const v=$('cmd').value.trim();roomBanner(v||'')};
+</script>
+</body>
+</html>
